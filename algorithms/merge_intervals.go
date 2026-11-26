@@ -19,11 +19,6 @@ import (
 	"slices"
 )
 
-type Interval struct {
-	left  int
-	right int
-}
-
 type MergeIntervals struct{}
 
 func (m MergeIntervals) MergeIntervals(input []Interval) []Interval {
