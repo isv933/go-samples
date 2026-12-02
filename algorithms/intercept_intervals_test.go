@@ -24,49 +24,49 @@ func TestInterceptIntervals(t *testing.T) {
 		{
 			name:   "intercept empty",
 			left:   []Interval{},
-			right:  []Interval{{left: 6, right: 7}, {left: 13, right: 15}},
+			right:  []Interval{{start: 6, stop: 7}, {start: 13, stop: 15}},
 			result: []Interval{},
 		},
 		{
 			name:   "intercept zero",
-			left:   []Interval{{left: 1, right: 5}, {left: 10, right: 12}},
-			right:  []Interval{{left: 6, right: 7}, {left: 13, right: 15}},
+			left:   []Interval{{start: 1, stop: 5}, {start: 10, stop: 12}},
+			right:  []Interval{{start: 6, stop: 7}, {start: 13, stop: 15}},
 			result: []Interval{},
 		},
 		{
 			name:   "intercept one",
-			left:   []Interval{{left: 1, right: 5}},
-			right:  []Interval{{left: 5, right: 6}},
+			left:   []Interval{{start: 1, stop: 5}},
+			right:  []Interval{{start: 5, stop: 6}},
 			result: []Interval{},
 		},
 		{
 			name:   "intercept equal",
-			left:   []Interval{{left: 1, right: 3}},
-			right:  []Interval{{left: 1, right: 3}},
+			left:   []Interval{{start: 1, stop: 3}},
+			right:  []Interval{{start: 1, stop: 3}},
 			result: []Interval{{1, 3}},
 		},
 
 		{
 			name:   "intercept 2 intervals",
-			left:   []Interval{{left: 1, right: 5}, {left: 6, right: 8}},
-			right:  []Interval{{left: 2, right: 3}, {left: 4, right: 9}},
-			result: []Interval{{left: 2, right: 3}, {4, 5}, {left: 6, right: 8}},
+			left:   []Interval{{start: 1, stop: 5}, {start: 6, stop: 8}},
+			right:  []Interval{{start: 2, stop: 3}, {start: 4, stop: 9}},
+			result: []Interval{{start: 2, stop: 3}, {4, 5}, {start: 6, stop: 8}},
 		},
 		{
 			name:   "intercept 1 left, two right",
-			left:   []Interval{{left: 1, right: 8}},
-			right:  []Interval{{left: 2, right: 3}, {left: 4, right: 9}},
-			result: []Interval{{left: 2, right: 3}, {4, 8}},
+			left:   []Interval{{start: 1, stop: 8}},
+			right:  []Interval{{start: 2, stop: 3}, {start: 4, stop: 9}},
+			result: []Interval{{start: 2, stop: 3}, {4, 8}},
 		},
 		{
 			name:   "intercept second left",
-			left:   []Interval{{left: 4, right: 8}},
-			right:  []Interval{{left: 1, right: 3}, {left: 5, right: 9}},
+			left:   []Interval{{start: 4, stop: 8}},
+			right:  []Interval{{start: 1, stop: 3}, {start: 5, stop: 9}},
 			result: []Interval{{5, 8}},
 		},
 		{
 			name:   "left not empty, right empty",
-			left:   []Interval{{left: 1, right: 5}},
+			left:   []Interval{{start: 1, stop: 5}},
 			right:  []Interval{},
 			result: []Interval{},
 		},
@@ -78,27 +78,27 @@ func TestInterceptIntervals(t *testing.T) {
 		},
 		{
 			name:   "unsorted inputs",
-			left:   []Interval{{left: 6, right: 8}, {left: 1, right: 5}},
-			right:  []Interval{{left: 4, right: 9}, {left: 2, right: 3}},
-			result: []Interval{{left: 2, right: 3}, {left: 4, right: 5}, {left: 6, right: 8}},
+			left:   []Interval{{start: 6, stop: 8}, {start: 1, stop: 5}},
+			right:  []Interval{{start: 4, stop: 9}, {start: 2, stop: 3}},
+			result: []Interval{{start: 2, stop: 3}, {start: 4, stop: 5}, {start: 6, stop: 8}},
 		},
 		{
 			name:   "left contains right",
-			left:   []Interval{{left: 1, right: 10}},
-			right:  []Interval{{left: 4, right: 6}},
-			result: []Interval{{left: 4, right: 6}},
+			left:   []Interval{{start: 1, stop: 10}},
+			right:  []Interval{{start: 4, stop: 6}},
+			result: []Interval{{start: 4, stop: 6}},
 		},
 		{
 			name:   "right contains left",
-			left:   []Interval{{left: 4, right: 6}},
-			right:  []Interval{{left: 1, right: 10}},
-			result: []Interval{{left: 4, right: 6}},
+			left:   []Interval{{start: 4, stop: 6}},
+			right:  []Interval{{start: 1, stop: 10}},
+			result: []Interval{{start: 4, stop: 6}},
 		},
 		{
 			name:   "same right edges",
-			left:   []Interval{{left: 1, right: 5}, {left: 6, right: 9}},
-			right:  []Interval{{left: 2, right: 5}, {left: 7, right: 9}},
-			result: []Interval{{left: 2, right: 5}, {left: 7, right: 9}},
+			left:   []Interval{{start: 1, stop: 5}, {start: 6, stop: 9}},
+			right:  []Interval{{start: 2, stop: 5}, {start: 7, stop: 9}},
+			result: []Interval{{start: 2, stop: 5}, {start: 7, stop: 9}},
 		},
 	}
 
@@ -111,8 +111,8 @@ func TestInterceptIntervals(t *testing.T) {
 }
 
 func TestInterceptIntervalsDoesNotMutateInput(t *testing.T) {
-	left := []Interval{{left: 6, right: 8}, {left: 1, right: 5}}
-	right := []Interval{{left: 4, right: 9}, {left: 2, right: 3}}
+	left := []Interval{{start: 6, stop: 8}, {start: 1, stop: 5}}
+	right := []Interval{{start: 4, stop: 9}, {start: 2, stop: 3}}
 	leftOriginal := slices.Clone(left)
 	rightOriginal := slices.Clone(right)
 
