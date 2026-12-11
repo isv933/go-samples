@@ -34,21 +34,21 @@ func (m MergeIntervals) MergeIntervals(input []Interval) []Interval {
 	sorted := slices.Clone(input)
 
 	slices.SortFunc(sorted, func(a Interval, b Interval) int {
-		return cmp.Compare(a.left, b.left)
+		return cmp.Compare(a.start, b.start)
 	})
 
-	left := sorted[0].left
-	right := sorted[0].right
+	left := sorted[0].start
+	right := sorted[0].stop
 
 	result := make([]Interval, 0)
 
 	for i := 1; i < len(sorted); i++ {
-		if right < sorted[i].left {
+		if right < sorted[i].start {
 			result = append(result, Interval{left, right})
-			left = sorted[i].left
-			right = sorted[i].right
+			left = sorted[i].start
+			right = sorted[i].stop
 		} else {
-			right = max(right, sorted[i].right)
+			right = max(right, sorted[i].stop)
 		}
 	}
 

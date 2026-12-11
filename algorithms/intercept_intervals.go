@@ -24,7 +24,7 @@ func (_ InterceptIntervals) InterceptIntervals(leftIntervals []Interval, rightIn
 	rightIntervals = slices.Clone(rightIntervals)
 
 	sortFunc := func(a Interval, b Interval) int {
-		return cmp.Compare(a.left, b.left)
+		return cmp.Compare(a.start, b.start)
 	}
 
 	slices.SortFunc(leftIntervals, sortFunc)
@@ -35,16 +35,16 @@ func (_ InterceptIntervals) InterceptIntervals(leftIntervals []Interval, rightIn
 	result := make([]Interval, 0)
 
 	for i < len(leftIntervals) && j < len(rightIntervals) {
-		left := max(leftIntervals[i].left, rightIntervals[j].left)
-		right := min(leftIntervals[i].right, rightIntervals[j].right)
+		left := max(leftIntervals[i].start, rightIntervals[j].start)
+		right := min(leftIntervals[i].stop, rightIntervals[j].stop)
 
 		if left < right {
 			result = append(result, Interval{left, right})
 		}
 
-		if leftIntervals[i].right < rightIntervals[j].right {
+		if leftIntervals[i].stop < rightIntervals[j].stop {
 			i++
-		} else if leftIntervals[i].right > rightIntervals[j].right {
+		} else if leftIntervals[i].stop > rightIntervals[j].stop {
 			j++
 		} else {
 			i++
